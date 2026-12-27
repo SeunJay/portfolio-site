@@ -1,19 +1,30 @@
-import Hero from "@/components/Hero";
+import type { Metadata } from "next";
 import About from "@/components/About";
-import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Experience from "@/components/Experience";
+import Hero from "@/components/Hero";
+import PersonJsonLd from "@/components/PersonJsonLd";
+import Projects from "@/components/Projects";
+import Stack from "@/components/Stack";
+import { pageMetadata } from "@/lib/metadata";
+import { profile } from "@/lib/profile";
+
+export const metadata: Metadata = pageMetadata({
+  title: `${profile.name}, ${profile.role}`,
+  description: profile.intro,
+  path: "/",
+});
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
-      <Navbar />
+    <>
+      <PersonJsonLd />
       <Hero />
-      <About />
       <Projects />
+      <Experience />
+      <About />
+      <Stack />
       <Contact />
-      <Footer />
-    </main>
+    </>
   );
 }
