@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/motion/Reveal";
 import { buttonStyles } from "@/components/ui/button";
 import Tag from "@/components/ui/tag";
+import { pageMetadata } from "@/lib/metadata";
+import { profile } from "@/lib/profile";
 import { caseStudies } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,7 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = caseStudies.find((item) => item.slug === slug);
   if (!project) return {};
-  return { title: `${project.title} case study`, description: project.summary };
+  return pageMetadata({
+    title: `${project.title} case study, ${profile.name}`,
+    description: project.summary,
+    path: `/work/${slug}`,
+  });
 }
 
 function Story({ title, text }: { title: string; text: string }) {

@@ -311,10 +311,10 @@ Order: thin slice first. Work on a branch, and review each slice on its Vercel p
 
 **Slice 4: launch quality**
 
-15. [ ] Add metadata, preview images, sitemap, robots and structured data. Satisfies **AC-21**
-16. [ ] Add `@vercel/analytics` and its `Analytics` component to the root layout. Satisfies **AC-22**
+15. [x] Add metadata, preview images, sitemap, robots and structured data. Satisfies **AC-21**
+16. [x] Add `@vercel/analytics` and its `Analytics` component to the root layout. Satisfies **AC-22**
 17. [ ] Add the CV and set `cvPath`. Satisfies **AC-12**
-18. [ ] Remove `sonner`, `next-themes`, the unused starter SVGs and the Unsplash image rule. Satisfies **AC-1**, **AC-18**
+18. [x] Remove `sonner`, `next-themes`, the unused starter SVGs and the Unsplash image rule. Satisfies **AC-1**, **AC-18**
 19. [ ] Check keyboard use, contrast, all four widths, reduced motion and Lighthouse on a production build, and send one real test message. Satisfies **AC-4**, **AC-15**, **AC-18**, **AC-19**, **AC-20**
 
 ## Consequences
