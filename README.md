@@ -64,4 +64,6 @@ The site address comes from Netlify's own build settings. To override it, set `N
 
 ## License
 
-MIT License. Feel free to use this as a starting point for your own portfolio.
+[MIT License](LICENSE). Feel free to use this as a starting point for your own portfolio.
+
+The licence covers the code only, not the text about me or the product screenshots.
