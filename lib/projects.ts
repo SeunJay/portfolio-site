@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import duduplugs from "../public/images/duduplugs.webp";
 import eventporte from "../public/images/eventporte.webp";
+import eventporteTickets from "../public/images/eventporte-tickets.webp";
 import payazaBlog from "../public/images/payaza-blog.webp";
 import payaza from "../public/images/payaza.webp";
 import sloud from "../public/images/sloud.webp";
@@ -57,6 +58,25 @@ export const projects: Project[] = [
     featured: true,
     status: "live",
     liveUrl: "https://www.eventporte.com/",
+    role: "Sole frontend developer",
+    years: "2023 to 2025",
+    caseStudy: {
+      overview:
+        "EventPorte is a ticketing platform where organisers create events and sell tickets, and people find events and buy them. I was the only frontend developer. In its first six months live, it sold over 500,000 tickets across more than 1,000 events.",
+      problem: `Organisers needed an easier way to sell tickets online and see their revenue as sales came in. Attendees needed to find events worth going to and buy tickets without a slow or confusing checkout.
+
+Buying for a group made checkout harder. One person often pays for everyone, but each guest needs their own ticket.`,
+      approach: `I built checkout so a buyer can keep some tickets and send the rest to other people, with a different email for each ticket. It works across ticket types in one order, such as regular and VIP. Once payment goes through, each person gets their own ticket by email.
+
+I used Redux Toolkit to keep tickets, quantities and emails in step. Each recipient's details are checked, with errors shown beside the right ticket. If a payment fails, is cancelled or is repeated, the order isn't lost. I also kept the form easy to use on a phone, even with many recipients.`,
+      screenshots: [
+        {
+          image: eventporteTickets,
+          alt: "EventPorte Retrieve Tickets page with an email field and a Continue button",
+          caption: "Buyers can get their tickets back with just their email address.",
+        },
+      ],
+    },
   },
   {
     slug: "duduplugs",
