@@ -1,13 +1,11 @@
 /** The public address, without a trailing slash. Used for link previews and search engines. */
 function getSiteUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) {
-    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
-  }
-  // Vercel sets this at build time, without the protocol
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  return "http://localhost:3000";
+  // Netlify sets these at build time. Previews use their own address, so their links work too.
+  const netlifyUrl =
+    process.env.CONTEXT === "production" ? process.env.URL : process.env.DEPLOY_PRIME_URL;
+
+  const url = process.env.NEXT_PUBLIC_SITE_URL || netlifyUrl || "http://localhost:3000";
+  return url.replace(/\/+$/, "");
 }
 
 export const siteUrl = getSiteUrl();
