@@ -1,10 +1,13 @@
 import type { StaticImageData } from "next/image";
 import duduplugs from "../public/images/duduplugs.webp";
+import duduplugsMarketplace from "../public/images/duduplugs-marketplace.webp";
+import duduplugsProduct from "../public/images/duduplugs-product.webp";
 import eventporte from "../public/images/eventporte.webp";
 import eventporteTickets from "../public/images/eventporte-tickets.webp";
 import payazaBlog from "../public/images/payaza-blog.webp";
 import payaza from "../public/images/payaza.webp";
 import sloud from "../public/images/sloud.webp";
+import sloudSignUp from "../public/images/sloud-sign-up.webp";
 import vaulta from "../public/images/vaulta.webp";
 
 export type Shot = { image: StaticImageData; alt: string; caption: string };
@@ -89,6 +92,30 @@ I used Redux Toolkit to keep tickets, quantities and emails in step. Each recipi
     featured: true,
     status: "live",
     liveUrl: "https://app.duduplugs.com/",
+    role: "Lead frontend developer",
+    years: "2024 to 2025",
+    caseStudy: {
+      overview:
+        "Duduplugs is a social platform for African music, dance, fashion and culture, where people can post, join community hubs and sell products. I led the frontend work, including the social feed and the chat between buyers and sellers. It's live today.",
+      problem: `Creators needed a place to share their work and grow an audience. Sellers wanted to sell from their posts instead of sending people to another site. Fans wanted hubs for the culture they care about.
+
+All of that met in one feed. Text, photos, video and products for sale sat side by side, people could keep scrolling for a long time, and likes and comments had to match everywhere they appeared.`,
+      approach: `I used React Query to load the feed in batches and keep posts saved as people scroll. Images and video load only when they're about to come on screen. Likes and comments show straight away, and are undone if the request fails.
+
+I also built live chat with WebSockets, so buyers and sellers can talk inside the app. They can share files, search their messages and see what they haven't read yet.`,
+      screenshots: [
+        {
+          image: duduplugsMarketplace,
+          alt: "Duduplugs marketplace with product categories and a grid of artwork for sale",
+          caption: "The marketplace, where people browse by category or open their own shop.",
+        },
+        {
+          image: duduplugsProduct,
+          alt: "Duduplugs product page for a painting, with a Message the seller to buy button",
+          caption: "Buyers message the seller to buy. The seller's details are hidden here.",
+        },
+      ],
+    },
   },
   {
     slug: "sloud",
@@ -101,6 +128,25 @@ I used Redux Toolkit to keep tickets, quantities and emails in step. Each recipi
     featured: true,
     status: "live",
     liveUrl: "https://front.sloud.app/",
+    role: "Full stack developer",
+    years: "2023 to now",
+    caseStudy: {
+      overview:
+        "Sloud is a platform where merchants set up an online store, manage their products, take payments and see how the business is doing. I work on both the frontend and the backend. It's live today.",
+      problem: `Merchants needed a simple way to get online. Keeping products, prices and stock up to date was slow, payments were hard to accept and track, and it wasn't easy to see how sales were going.
+
+Setting up a store was the hardest part to get right. There are many steps before a merchant can sell, and every store has its own look, products and settings. All of them run on one system, so each merchant's data has to stay separate.`,
+      approach: `I split setup into short guided steps that show what's done and what's left. Progress is saved, so merchants can stop and come back without losing their work. They start from a ready made design, then change things like the colours and logo.
+
+I also built the API with Node.js and MongoDB. It keeps each store's products, orders and customers separate, while every store runs on the same system.`,
+      screenshots: [
+        {
+          image: sloudSignUp,
+          alt: "Sloud sign up page with a form for business name, contact details and password",
+          caption: "Sign up, where a merchant creates their account.",
+        },
+      ],
+    },
   },
   {
     slug: "vaulta",
