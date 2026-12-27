@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 
@@ -23,9 +23,9 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-20 bg-white" ref={ref}>
+    <section id="about" className="overflow-hidden py-20 bg-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.6 }}
@@ -35,10 +35,10 @@ export default function About() {
             About Me
           </h2>
           <div className="w-20 h-1 bg-blue-600 mx-auto"></div>
-        </motion.div>
+        </m.div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -67,9 +67,9 @@ export default function About() {
               deployment — all while maintaining strong user-centric thinking
               and code quality.
             </p>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -79,7 +79,7 @@ export default function About() {
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {skills.map((skill, index) => (
-                <motion.div
+                <m.div
                   key={skill}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={
@@ -91,7 +91,7 @@ export default function About() {
                   className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-4 text-center font-semibold text-gray-700 hover:shadow-lg transition-shadow"
                 >
                   {skill}
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -104,12 +104,12 @@ export default function About() {
                   <span className="text-gray-600">95%</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
-                  <motion.div
+                  <m.div
                     initial={{ width: 0 }}
                     animate={isInView ? { width: "95%" } : { width: 0 }}
                     transition={{ duration: 1, delay: 0.8 }}
                     className="bg-blue-600 h-2 rounded-full"
-                  ></motion.div>
+                  ></m.div>
                 </div>
               </div>
 
@@ -121,12 +121,12 @@ export default function About() {
                   <span className="text-gray-600">90%</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
-                  <motion.div
+                  <m.div
                     initial={{ width: 0 }}
                     animate={isInView ? { width: "90%" } : { width: 0 }}
                     transition={{ duration: 1, delay: 0.9 }}
                     className="bg-purple-600 h-2 rounded-full"
-                  ></motion.div>
+                  ></m.div>
                 </div>
               </div>
 
@@ -138,16 +138,16 @@ export default function About() {
                   <span className="text-gray-600">85%</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
-                  <motion.div
+                  <m.div
                     initial={{ width: 0 }}
                     animate={isInView ? { width: "85%" } : { width: 0 }}
                     transition={{ duration: 1, delay: 1 }}
                     className="bg-indigo-600 h-2 rounded-full"
-                  ></motion.div>
+                  ></m.div>
                 </div>
               </div>
             </div> */}
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

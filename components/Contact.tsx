@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { toast } from "sonner";
 import { Spinner } from "./ui/spinner";
 
@@ -71,9 +71,9 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-white">
+    <section id="contact" className="overflow-hidden py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -87,11 +87,11 @@ export default function Contact() {
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Have a question or want to work together? Feel free to reach out!
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Contact form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -155,7 +155,7 @@ export default function Contact() {
                 />
               </div>
 
-              <motion.button
+              <m.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
@@ -165,12 +165,12 @@ export default function Contact() {
                 disabled={isDisabled}
               >
                 {isSubmitting ? <Spinner /> : "Send Message"}
-              </motion.button>
+              </m.button>
             </form>
-          </motion.div>
+          </m.div>
 
           {/* Contact information */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -326,7 +326,7 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
