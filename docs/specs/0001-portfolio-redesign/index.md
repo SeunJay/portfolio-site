@@ -295,14 +295,14 @@ Order: thin slice first. Work on a branch, and review each slice on its Vercel p
 5. [x] Build the nav bar and phone menu. Satisfies **AC-12**, **AC-13**
 6. [x] Build the hero. Satisfies **AC-2**, **AC-3**
 7. [ ] Build the case study page with EventPorte, and the 404 page. Satisfies **AC-10**, **AC-11** (Page and 404 are built and checked with sample text. Waiting for the EventPorte content.)
-8. [ ] **Pause for your review of the look on the preview link** before building on it. Satisfies **AC-1**, **AC-2**
+8. [x] **Pause for your review of the look on the preview link** before building on it. Satisfies **AC-1**, **AC-2**
 
 **Slice 2: the rest of the home page**
 
-9. [ ] Build the Work section with large rows and the small grid. Satisfies **AC-5**, **AC-6**, **AC-7**
-10. [ ] Build Experience from your facts. Satisfies **AC-5**, **AC-8**
-11. [ ] Build About, Stack and the footer. Satisfies **AC-5** (Footer done early, since every page needs it.)
-12. [ ] Rebuild Contact with its form states and spam trap, and drop the phone number. Satisfies **AC-14**, **AC-15**, **AC-16**, **AC-17**
+9. [x] Build the Work section with large rows and the small grid. Satisfies **AC-5**, **AC-6**, **AC-7**
+10. [ ] Build Experience from your facts. Satisfies **AC-5**, **AC-8** (Section built and checked with sample data. It stays hidden until your work history is in `lib/experience.ts`.)
+11. [x] Build About, Stack and the footer. Satisfies **AC-5** (Footer done early, since every page needs it.)
+12. [x] Rebuild Contact with its form states and spam trap, and drop the phone number. Satisfies **AC-14**, **AC-15**, **AC-16**, **AC-17**
 
 **Slice 3: the remaining case studies**
 
@@ -313,7 +313,7 @@ Order: thin slice first. Work on a branch, and review each slice on its Vercel p
 
 15. [ ] Add metadata, preview images, sitemap, robots and structured data. Satisfies **AC-21**
 16. [ ] Add `@vercel/analytics` and its `Analytics` component to the root layout. Satisfies **AC-22**
-17. [ ] Add the CV and set `cvPath`. Satisfies **AC-12** (Page and 404 are built and checked with sample text. Waiting for the EventPorte content.)
+17. [ ] Add the CV and set `cvPath`. Satisfies **AC-12**
 18. [ ] Remove `sonner`, `next-themes`, the unused starter SVGs and the Unsplash image rule. Satisfies **AC-1**, **AC-18**
 19. [ ] Check keyboard use, contrast, all four widths, reduced motion and Lighthouse on a production build, and send one real test message. Satisfies **AC-4**, **AC-15**, **AC-18**, **AC-19**, **AC-20**
 

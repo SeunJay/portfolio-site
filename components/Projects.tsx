@@ -1,38 +1,37 @@
-"use client";
+import { featuredProjects, projects } from "@/lib/projects";
+import Reveal from "./motion/Reveal";
+import ProjectCard from "./ProjectCard";
+import ProjectRow from "./ProjectRow";
+import Section from "./Section";
+import SectionHeading from "./SectionHeading";
 
-import { m } from "framer-motion";
-import ProjectCard from "./ui/ProjectCard";
-import { projects } from "@/lib/projects";
+const otherProjects = projects.filter((project) => !project.featured);
 
 export default function Projects() {
   return (
-    <section id="work" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <m.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            My Projects
-          </h2>
-          <div className="w-20 h-1 bg-blue-600 mx-auto mb-8"></div>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Here are some of my recent projects that showcase my skills and
-            experience in web development.
-          </p>
-        </m.div>
+    <Section id="work">
+      <Reveal>
+        <SectionHeading label="Work" title="Products I've" accent="helped build." />
+      </Reveal>
 
-        {/* Projects grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
-          ))}
-        </div>
-
+      <div className="mt-14 space-y-20 lg:mt-20 lg:space-y-28">
+        {featuredProjects.map((project, index) => (
+          <ProjectRow key={project.slug} project={project} flipped={index % 2 === 1} />
+        ))}
       </div>
-    </section>
+
+      <div className="mt-24 lg:mt-32">
+        <h3 className="font-mono text-label uppercase text-muted-foreground">More work</h3>
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {otherProjects.map((project, index) => (
+            <li key={project.slug}>
+              <Reveal index={index} className="h-full">
+                <ProjectCard project={project} />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
   );
 }

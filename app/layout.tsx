@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/motion/MotionProvider";
 import Navbar from "@/components/Navbar";
-import { Toaster } from "@/components/ui/sonner";
 import { profile } from "@/lib/profile";
 import "./globals.css";
 
@@ -40,7 +39,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>
-          <Toaster richColors />
           <Navbar />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
