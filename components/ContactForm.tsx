@@ -66,7 +66,11 @@ export default function ContactForm() {
   };
 
   return (
+    // Without JavaScript the browser posts straight to the form service, which keeps
+    // the visitor's details out of the page address
     <form
+      action={FORM_URL}
+      method="post"
       onSubmit={handleSubmit}
       onInput={() => status === "sent" && setStatus("idle")}
       className="rounded-lg border bg-card p-6 sm:p-8"
@@ -127,8 +131,8 @@ export default function ContactForm() {
           )}
           {status === "failed" && (
             <p className="text-destructive">
-              That didn&apos;t send, but your message is still here. Try again, or
-              email{" "}
+              I couldn&apos;t confirm that your message was sent. It&apos;s still here, so you
+              can try again, or email{" "}
               <a href={`mailto:${profile.email}`} className="underline underline-offset-4">
                 {profile.email}
               </a>
