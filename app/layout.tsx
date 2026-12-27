@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
+import { Geist, Geist_Mono } from "next/font/google";
+import Footer from "@/components/Footer";
+import MotionProvider from "@/components/motion/MotionProvider";
+import Navbar from "@/components/Navbar";
 import { Toaster } from "@/components/ui/sonner";
+import { profile } from "@/lib/profile";
+import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: "Seun Jay - Portfolio",
-  description: "Full-stack developer specializing in modern web technologies",
+  title: {
+    default: `${profile.name}, ${profile.role}`,
+    template: `%s, ${profile.name}`,
+  },
+  description: profile.intro,
 };
 
 export default function RootLayout({
@@ -16,10 +24,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} antialiased`}>
-        <Toaster richColors />
-        {children}
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <body>
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <a
+          href="#main"
+          className="fixed left-4 top-2 z-[60] -translate-y-20 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <Toaster richColors />
+          <Navbar />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
